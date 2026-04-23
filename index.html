@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JARVIS Core</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container">
+        <div class="header">
+            <div class="status-indicator">
+                <div class="dot"></div>
+                <span>Systems Active // Offline Intelligence</span>
+            </div>
+            <div class="version">V 1.0.1 ALPHA</div>
+        </div>
+
+        <div class="main-stage">
+            <div id="chat-history"></div>
+            <div class="core-container">
+                <div class="ring ring-1"></div>
+                <div class="ring ring-2"></div>
+                <div class="ring ring-3"></div>
+                <div class="core-inner"></div>
+            </div>
+            <div id="processing-indicator" class="hidden">
+                <div class="loading-bar"></div>
+                <span>PROCESSING NEURAL DATA...</span>
+            </div>
+        </div>
+
+        <div class="output-panel" id="voice-output">
+            Awaiting Command, Sir.
+        </div>
+
+        <div class="input-container">
+            <input type="text" id="user-input" placeholder="Enter command protocol..." autocomplete="off">
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>

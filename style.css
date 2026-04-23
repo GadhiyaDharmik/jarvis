@@ -1,0 +1,274 @@
+:root {
+    --primary-glow: #00e5ff;
+    --secondary-glow: #005a63;
+    --bg-dark: rgba(10, 15, 20, 0.9);
+    --text-color: #e0faff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: transparent;
+    color: var(--text-color);
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#app-container {
+    width: 95%;
+    height: 90%;
+    background: var(--bg-dark);
+    border: 1px solid var(--secondary-glow);
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(0, 229, 255, 0.2);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+    position: relative;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--secondary-glow);
+    padding-bottom: 10px;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background: var(--primary-glow);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--primary-glow);
+    animation: blink 2s infinite;
+}
+
+/* Main Core Visualizer */
+.main-stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+}
+
+#chat-history {
+    position: relative;
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+    z-index: 10;
+    width: 100%;
+}
+
+#chat-history::-webkit-scrollbar {
+    width: 3px;
+}
+
+#chat-history::-webkit-scrollbar-thumb {
+    background: var(--primary-glow);
+    border-radius: 10px;
+}
+
+.message {
+    max-width: 70%;
+    padding: 12px 18px;
+    border-radius: 15px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    animation: slideIn 0.3s ease-out;
+    backdrop-filter: blur(10px);
+    position: relative;
+    word-wrap: break-word;
+}
+
+.user-message {
+    align-self: flex-end;
+    background: rgba(0, 229, 255, 0.15);
+    border: 1px solid var(--primary-glow);
+    color: var(--primary-glow);
+    border-bottom-right-radius: 2px;
+}
+
+.jarvis-message {
+    align-self: flex-start;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--secondary-glow);
+    color: var(--text-color);
+    border-bottom-left-radius: 2px;
+}
+
+.jarvis-message pre {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 10px;
+    border-radius: 5px;
+    overflow-x: auto;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.85rem;
+    margin-top: 10px;
+    border: 1px solid var(--secondary-glow);
+    color: var(--primary-glow);
+}
+
+.jarvis-message code {
+    font-family: 'Consolas', 'Monaco', monospace;
+    color: #ffd700;
+}
+
+.core-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 200px;
+    opacity: 0.15;
+    z-index: 1;
+    pointer-events: none;
+}
+
+#processing-indicator {
+    position: absolute;
+    bottom: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: var(--primary-glow);
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    z-index: 10;
+}
+
+.loading-bar {
+    width: 200px;
+    height: 2px;
+    background: rgba(0, 229, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.loading-bar::after {
+    content: '';
+    position: absolute;
+    width: 50px;
+    height: 100%;
+    background: var(--primary-glow);
+    box-shadow: 0 0 10px var(--primary-glow);
+    animation: loading 1.5s infinite;
+}
+
+.hidden { display: none !important; }
+
+@keyframes loading {
+    0% { left: -50px; }
+    100% { left: 200px; }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px solid var(--primary-glow);
+    border-radius: 50%;
+}
+
+.ring-1 { width: 300px; height: 300px; border-style: dashed; animation: rotateCW 20s linear infinite; opacity: 0.3; }
+.ring-2 { width: 260px; height: 260px; border-width: 4px; border-left-color: transparent; animation: rotateCCW 15s linear infinite; opacity: 0.5; }
+.ring-3 { width: 220px; height: 220px; border-style: double; animation: rotateCW 10s linear infinite; opacity: 0.7; }
+
+.core-inner {
+    width: 40px;
+    height: 40px;
+    background: var(--primary-glow);
+    border-radius: 50%;
+    box-shadow: 0 0 50px var(--primary-glow);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 2s infinite alternate;
+}
+
+/* Subtitles/Voice Feed */
+.output-panel {
+    height: 100px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--secondary-glow);
+    padding: 15px;
+    font-size: 1.2rem;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--primary-glow);
+    text-shadow: 0 0 5px var(--primary-glow);
+}
+
+/* Chat Input */
+.input-container {
+    margin-top: 20px;
+    position: relative;
+}
+
+#user-input {
+    width: 100%;
+    background: rgba(0, 229, 255, 0.05);
+    border: 1px solid var(--secondary-glow);
+    border-radius: 5px;
+    padding: 12px 15px;
+    color: var(--primary-glow);
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#user-input:focus {
+    border-color: var(--primary-glow);
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+    background: rgba(0, 229, 255, 0.1);
+}
+
+#user-input::placeholder {
+    color: var(--secondary-glow);
+    opacity: 0.6;
+}
+
+/* Animations */
+@keyframes rotateCW { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes rotateCCW { from { transform: translate(-50%, -50%) rotate(360deg); } to { transform: translate(-50%, -50%) rotate(0deg); } }
+@keyframes pulse { from { transform: translate(-50%, -50%) scale(1); opacity: 0.8; } to { transform: translate(-50%, -50%) scale(1.2); opacity: 1; } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
